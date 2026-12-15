@@ -43,3 +43,8 @@
 
 ## Version 1.0.10
 - Fixed a critical bug regarding the `onCommand()` handler.
+
+## Version 1.0.11
+- Fixed a critical bug regarding enforcement of `config.unencryptedAuth`.
+- Added support for advertising the `DSN` (Delivery Status Notifications) extension.
+ 

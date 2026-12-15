@@ -114,10 +114,12 @@ export default class SmtpServer extends Server {
 				);
 
 			ehloLines.push(firstLine, `SIZE ${this.config.maxSize}`);
-			if (this.config.startTls) ehloLines.push('STARTTLS');
+			if (this.config.startTls && !response.encrypted)
+				ehloLines.push('STARTTLS');
 			if (this.config.smtpUtf8) ehloLines.push('SMTPUTF8');
 			if (this.config.eightBitMime) ehloLines.push('8BITMIME');
 			if (this.config.binaryMime) ehloLines.push('BINARYMIME');
+			if (this.config.dsn) ehloLines.push('DSN');
 
 			ehloLines.push('ENHANCEDSTATUSCODES', 'PIPELINING'); // unconditional
 
@@ -460,6 +462,13 @@ export default class SmtpServer extends Server {
 					[5, 5, 1],
 					this.config.generateEhloRequiredString?.(command, response) ??
 						'Say hello first! (EHLO/HELO).'
+				);
+			if (!response.encrypted && !this.config.unencryptedAuth)
+				return response.status(
+					530,
+					[5, 7, 0],
+					this.config.generateStartTlsRequiredString?.(command, response) ??
+						'STARTTLS required.'
 				);
 			const [authType, string] = command.params;
 			if (authType === 'PLAIN') {

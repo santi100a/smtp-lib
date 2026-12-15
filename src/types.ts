@@ -340,6 +340,19 @@ export interface ServerConfig {
 	): string;
 
 	/**
+	 * Returns the text that immediately follows the `530 5.7.0` code in the
+	 * response to a command when TLS is required but not active yet.
+	 *
+	 * @param command - The {@link SmtpCommand} object that contains the parsed
+	 * command and its parameters.
+	 * @param response - The {@link SmtpResponse} object used for this session.
+	 */
+	generateStartTlsRequiredString(
+		command: SmtpCommand,
+		response: SmtpResponse
+	): string;
+
+	/**
 	 * Returns the text that immediately follows the `501 5.5.2` code in the
 	 * response to the `AUTH` command when credentials are malformed.
 	 *
@@ -637,6 +650,13 @@ export interface ServerConfig {
 
 	/** Whether the server should advertise support for the `STARTTLS` extension. */
 	startTls: boolean;
+
+	/**
+	 * Whether the server should advertise support
+	 * for the Delivery Status Notifications (`DSN`) extension.
+	 *
+	 */
+	dsn: boolean;
 
 	/** The maximum size of the message in bytes. */
 	maxSize?: number;

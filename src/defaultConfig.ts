@@ -14,6 +14,7 @@ const config: ServerConfig = {
 	startTls: false,
 	unencryptedAuth: false,
 	smtpUtf8: false,
+	dsn: false,
 	hostname: '',
 	mailQueue: {
 		_: [],
@@ -69,7 +70,10 @@ const config: ServerConfig = {
         return 'Already encrypted.';
     },
     generateStartTlsDisabled() {
-        return 'Disabled.';
+        return 'STARTTLS disabled.';
+    },
+	generateStartTlsRequiredString() {
+        return 'Must issue a STARTTLS command first.';
     },
     generateMalformedAuthString() {
         return 'Malformed auth string.';
